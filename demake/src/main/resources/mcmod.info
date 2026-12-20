@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "soulbounddemake",
+    "name": "Soulbound Demake",
+    "description": "A small from-scratch 1.12.2 demake of Soulbound: a new main menu and turn-based battle screen.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["demake"],
+    "credits": "Inspired by Soulbound Turn Battle (Pixelcite). No original code or assets are used."
+  }
+]
