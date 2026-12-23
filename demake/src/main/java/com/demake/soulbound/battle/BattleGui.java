@@ -182,10 +182,10 @@ public class BattleGui extends GuiScreen {
         }
         // Soul movement with arrow keys
         double dx = 0, dy = 0;
-        if (Keyboard.isKeyDown(Keyboard.KEY_LEFT)) dx -= SOUL_SPEED;
-        if (Keyboard.isKeyDown(Keyboard.KEY_RIGHT)) dx += SOUL_SPEED;
-        if (Keyboard.isKeyDown(Keyboard.KEY_UP)) dy -= SOUL_SPEED;
-        if (Keyboard.isKeyDown(Keyboard.KEY_DOWN)) dy += SOUL_SPEED;
+        if (Keyboard.isKeyDown(Keyboard.KEY_A)) dx -= SOUL_SPEED;
+        if (Keyboard.isKeyDown(Keyboard.KEY_D)) dx += SOUL_SPEED;
+        if (Keyboard.isKeyDown(Keyboard.KEY_W)) dy -= SOUL_SPEED;
+        if (Keyboard.isKeyDown(Keyboard.KEY_S)) dy += SOUL_SPEED;
         soulX = clamp(soulX + dx, 6, BOX_W - 6);
         soulY = clamp(soulY + dy, 6, BOX_H - 6);
 
@@ -253,19 +253,19 @@ public class BattleGui extends GuiScreen {
 
     @Override
     protected void keyTyped(char typedChar, int keyCode) throws IOException {
-        if (keyCode == Keyboard.KEY_ESCAPE) {
-            return; // no escape from battle, like the original
+        if (keyCode == Keyboard.KEY_ESCAPE || keyCode == Keyboard.KEY_LSHIFT) {
+            return; // Shift is reserved for cancel/back; no escape from battle yet
         }
         if (phase == Phase.MENU) {
-            if (keyCode == Keyboard.KEY_LEFT) {
+            if (keyCode == Keyboard.KEY_A) {
                 sel = (sel + ACTIONS.length - 1) % ACTIONS.length;
-            } else if (keyCode == Keyboard.KEY_RIGHT) {
+            } else if (keyCode == Keyboard.KEY_D) {
                 sel = (sel + 1) % ACTIONS.length;
-            } else if (keyCode == Keyboard.KEY_Z || keyCode == Keyboard.KEY_RETURN) {
+            } else if (keyCode == Keyboard.KEY_SPACE || keyCode == Keyboard.KEY_RETURN) {
                 confirm();
             }
         } else if (phase == Phase.TEXT || phase == Phase.OVER) {
-            if (keyCode == Keyboard.KEY_Z || keyCode == Keyboard.KEY_RETURN) {
+            if (keyCode == Keyboard.KEY_SPACE || keyCode == Keyboard.KEY_RETURN) {
                 confirm();
             }
         }
