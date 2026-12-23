@@ -27,6 +27,7 @@ public class BattleGui extends GuiScreen {
     private static final ResourceLocation SOUL = tex("souls/soul_red.png");
     private static final ResourceLocation BULLET = tex("gui/bullet.png");
     private static final ResourceLocation GRAZE = tex("gui/graze_ring.png");
+    private static final ResourceLocation BG = tex("battle/bg_grid.png");
 
     private static final String[] ACTIONS = {"FIGHT", "ACT", "ITEM", "MERCY", "DEFEND"};
     private static final ResourceLocation[] ICONS = {
@@ -379,6 +380,11 @@ public class BattleGui extends GuiScreen {
         int x0 = boxX(), y0 = boxY();
         drawFrame(x0, y0, BOX_W, BOX_H);
 
+        // Battle background from the zip, inside the frame
+        mc.getTextureManager().bindTexture(BG);
+        Gui.drawScaledCustomSizeModalRect(x0, y0, 0, 0, 640, 480, BOX_W, BOX_H, 640, 480);
+
+        // The soul is always visible in the arena; bullets only exist during the dodge phase
         if (phase == Phase.DODGE) {
             mc.getTextureManager().bindTexture(BULLET);
             for (Bullet b : bullets) {
@@ -389,15 +395,15 @@ public class BattleGui extends GuiScreen {
                 Gui.drawScaledCustomSizeModalRect((int) (x0 + soulX - 25), (int) (y0 + soulY - 25),
                         0, 0, 50, 50, 50, 50, 50, 50);
             }
-            if (invuln == 0 || (invuln / 4) % 2 == 0) {
-                mc.getTextureManager().bindTexture(SOUL);
-                Gui.drawScaledCustomSizeModalRect((int) (x0 + soulX - 8), (int) (y0 + soulY - 8),
-                        0, 0, 16, 16, 16, 16, 16, 16);
-            }
-            if (damageTicks > 0) {
-                this.drawCenteredString(mc.fontRenderer, "-" + lastDamage,
-                        (int) (x0 + soulX), (int) (y0 + soulY) - 20, 0xFFFF3333);
-            }
+        }
+        if (invuln == 0 || (invuln / 4) % 2 == 0) {
+            mc.getTextureManager().bindTexture(SOUL);
+            Gui.drawScaledCustomSizeModalRect((int) (x0 + soulX - 8), (int) (y0 + soulY - 8),
+                    0, 0, 16, 16, 16, 16, 16, 16);
+        }
+        if (phase == Phase.DODGE && damageTicks > 0) {
+            this.drawCenteredString(mc.fontRenderer, "-" + lastDamage,
+                    (int) (x0 + soulX), (int) (y0 + soulY) - 20, 0xFFFF3333);
         }
     }
 
